@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#07131c"><title>HEX KARTS — Territory Circuit</title><link rel="stylesheet" href="styles.css"></head>
+<body><main id="app">
+<canvas id="arena" aria-label="Hex Karts game arena"></canvas>
+<div class="vignette"></div>
+<header class="topbar"><a class="wordmark" href="#" id="home"><span class="mark">⬡</span> HEX<span>KARTS</span><small> / 02</small></a><div class="topactions"><button id="sound" class="iconbtn" aria-label="Toggle sound" title="Sound">♫</button><button id="pause" class="iconbtn hidden" aria-label="Pause">Ⅱ</button></div></header>
+<section id="menu" class="screen menu"><div class="menu-copy"><div class="eyebrow"><i></i> TERRITORY CIRCUIT</div><h1>Own the<br><em>arena.</em></h1><p>Leave your territory to draw a trail. Return home to claim the enclosed sector. Cut rival trails and stay out of their way.</p><div class="pickup-guide" aria-label="Power-ups"><span title="Energy refill">+ ENERGY</span><span title="One-hit protection">S SHIELD</span><span title="Slow nearby rivals">P PULSE</span><span title="Expand on return to home">T PATCH</span><span title="Protect trail">Φ PHASE</span><span title="Free speed boost">N NITRO</span></div><div class="record" id="record">PERSONAL BEST — 0.0%</div></div>
+<div class="setup panel"><div class="section-label">MATCH MODE</div><div class="modes" id="modes"><button data-mode="classic" class="selected"><span>01</span><b>Conquest</b><small>3 min · respawns</small></button><button data-mode="survival"><span>02</span><b>Last Kart</b><small>One life · survival</small></button><button data-mode="endless"><span>03</span><b>Endless</b><small>Chase your record</small></button></div>
+<div class="section-head"><div class="section-label">SELECT KART</div><small>Cosmetic · equal speed</small></div><div id="kart-list" class="kart-list"></div><div class="section-head"><label class="section-label" for="difficulty">BOT DIFFICULTY</label><select id="difficulty"><option value="easy">Rookie</option><option value="normal" selected>Pro</option><option value="expert">Elite</option></select></div>
+<button id="start" class="primary">ENTER ARENA <span>↗</span></button><div class="controls-hint">Mouse / WASD / Arrows · Space or click to boost</div></div></section>
+<section id="hud" class="hidden">
+<div class="metric panel"><div class="section-label">CONTROLLED</div><div id="territory">0.0<span>%</span></div><div id="rank">#6 / 6</div><div class="progress"><i id="territory-bar"></i></div></div>
+<div class="clock panel"><div class="section-label" id="mode-label">CONQUEST</div><b id="timer">03:00</b></div>
+<aside class="leader panel"><div class="section-head"><span class="section-label">LEADERBOARD</span><span id="alive">6/6</span></div><div id="ranking"></div></aside>
+<div id="feed" aria-live="polite"></div>
+<div class="map panel"><div class="section-head"><span class="section-label">RADAR</span><span>LIVE</span></div><canvas id="minimap" width="180" height="162"></canvas><div class="mapkey">● You <span>◆ Pickup</span></div></div>
+<div class="bottomhud"><div class="nitro panel"><div class="section-head"><b>NITRO</b><span id="energy">100%</span></div><div class="progress"><i id="nitro-bar"></i></div><small id="status">SPACE / HOLD CLICK</small></div><div class="tip" id="tip">Return to your color to capture.</div></div>
+<div class="touch hidden" id="touch"><div class="joystick" id="joystick" aria-label="Touch steering"><div id="stick"></div></div><button id="touchboost" aria-label="Hold to boost">BOOST</button></div>
+</section>
+<div id="countdown" class="countdown hidden"></div>
+<section id="dialog" class="modal hidden"><div class="panel dialog"><div class="eyebrow" id="dialog-label">MATCH PAUSED</div><h2 id="dialog-title">Take a breath.</h2><p id="dialog-text"></p><div id="results" class="result-grid"></div><button id="resume" class="primary">RESUME <span>↗</span></button><button id="again" class="primary hidden">PLAY AGAIN <span>↗</span></button><button id="leave" class="secondary">MAIN MENU</button></div></section>
+</main><script type="module" src="src/main.js"></script></body></html>
