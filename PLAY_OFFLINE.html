@@ -1,19 +1,22 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#07131c"><title>HEX KARTS — Territory Circuit</title><style>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#07131c"><title>HEX KARTS 2.1 — Territory Circuit</title><style>
 :root{color-scheme:dark;--bg:#07131c;--panel:rgba(8,22,33,.88);--line:rgba(155,211,230,.19);--text:#eaf5fa;--muted:#8ba6b5;--cyan:#42e5ff;--font:Inter,ui-sans-serif,system-ui,-apple-system,sans-serif}*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:var(--bg);font-family:var(--font);color:var(--text)}button,select{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}button:focus-visible,a:focus-visible,select:focus-visible{outline:2px solid var(--cyan);outline-offset:3px}button:hover{filter:brightness(1.17)}button:active{transform:translateY(1px)}#app{height:100dvh;position:relative;isolation:isolate;overflow:hidden}#arena{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:crosshair}.vignette{position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,#060f17a8,transparent 65%),radial-gradient(ellipse at center,transparent 45%,#03080c55)}.hidden{display:none!important}.topbar{position:absolute;z-index:5;top:0;left:0;right:0;display:flex;justify-content:space-between;align-items:center;padding:20px 30px;border-bottom:1px solid var(--line);background:linear-gradient(#07131cf2,#07131c99)}.wordmark{letter-spacing:-.045em;font-size:22px;font-weight:950;font-style:italic;text-decoration:none;color:#f3fbff;white-space:nowrap}.wordmark span:not(.mark){color:var(--cyan)}.wordmark .mark{font-style:normal;color:var(--cyan);margin-right:7px}.wordmark small{font-size:11px;color:var(--muted);font-style:normal;letter-spacing:0}.topactions{display:flex;gap:9px}.iconbtn,.secondary{background:#122634;border:1px solid var(--line);border-radius:8px;padding:10px 16px;font-weight:700}.iconbtn{width:42px;height:38px;padding:0;font-size:19px}.screen{position:absolute;z-index:2;inset:80px 0 0}.menu{display:grid;grid-template-columns:1fr minmax(330px,440px);gap:clamp(24px,7vw,100px);align-items:center;padding:24px clamp(24px,7vw,110px);overflow:auto;background:linear-gradient(90deg,#07131ce8 0%,#07131c7a 55%,#07131c22)}.menu-copy{max-width:650px}.eyebrow,.section-label{font-size:10px;font-weight:800;letter-spacing:.14em;color:var(--muted)}.eyebrow{color:var(--cyan);letter-spacing:.2em}.eyebrow i{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--cyan);box-shadow:0 0 12px var(--cyan);margin-right:6px}h1{font-size:clamp(64px,9vw,144px);line-height:.84;letter-spacing:-.08em;margin:27px 0;font-weight:950;font-style:italic}h1 em{color:var(--cyan);font-style:inherit;text-shadow:0 0 60px #42e5ff40}.menu-copy p{font-size:clamp(14px,1.4vw,18px);line-height:1.6;color:#b9cbd5;max-width:440px}.record{margin-top:32px;color:var(--cyan);font-size:11px;font-weight:800;letter-spacing:.12em}.panel{border:1px solid var(--line);background:var(--panel);border-radius:14px;box-shadow:0 12px 35px #0004;backdrop-filter:blur(12px)}.setup{padding:24px;display:grid;gap:15px}.section-head{display:flex;align-items:center;justify-content:space-between;gap:6px}.section-head small,.section-head>span:last-child{font-size:10px;color:var(--muted)}.modes{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}.modes button,.kart-list button{background:#10232e;border:1px solid #2a414b;border-radius:9px;padding:10px 8px;text-align:left;min-width:0}.modes button span{font-size:9px;color:var(--muted);display:block}.modes b{display:block;font-size:13px;margin:5px 0;white-space:nowrap}.modes small{font-size:10px;color:var(--muted);line-height:1.4;display:block}.modes button.selected,.kart-list button.selected{border-color:var(--cyan);background:#143c46;box-shadow:inset 0 0 0 1px #42e5ff44}.kart-list{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}.kart-list button{text-align:center;font-size:11px;font-weight:700}.kart-list canvas{display:block;width:100%;height:35px;margin-bottom:4px}.primary{border:0;border-radius:9px;background:var(--cyan);color:#04141d;font-weight:950;letter-spacing:.08em;padding:15px 16px;display:flex;justify-content:space-between;align-items:center;box-shadow:0 9px 28px #42e5ff26}.controls-hint{color:var(--muted);font-size:11px;text-align:center}select{background:#10232e;border:1px solid var(--line);padding:7px;border-radius:6px;font-size:12px}#hud{position:absolute;inset:0;pointer-events:none;z-index:3}.metric{position:absolute;top:91px;left:22px;width:166px;padding:14px}#territory{font-size:41px;line-height:1.1;font-weight:900;letter-spacing:-.07em;color:var(--cyan);font-variant-numeric:tabular-nums}#territory span{font-size:21px}#rank{font-size:11px;color:var(--muted);margin:7px 0}.progress{height:5px;background:#29404d;border-radius:6px;overflow:hidden}.progress i{display:block;height:100%;width:0;background:var(--cyan);box-shadow:0 0 9px var(--cyan);transition:width .12s linear}.clock{position:absolute;top:91px;left:50%;transform:translateX(-50%);padding:9px 22px;text-align:center}.clock b{font-size:28px;font-variant-numeric:tabular-nums;letter-spacing:-.03em}.leader{position:absolute;right:22px;top:91px;width:206px;padding:14px}.leader-row{display:grid;grid-template-columns:18px 10px 1fr auto;gap:6px;align-items:center;font-size:12px;padding:7px 0;border-bottom:1px solid #ffffff0b}.leader-row:last-child{border:none}.leader-row.you{font-weight:900;color:var(--cyan)}.leader-row i{width:8px;height:8px;border-radius:2px;display:block}.leader-row small{color:var(--muted)}#feed{position:absolute;top:300px;right:22px;width:220px;text-align:right;font-size:11px;color:#c8dce7;display:grid;gap:6px}#feed div{background:#07131cc9;padding:7px 8px;border-radius:5px}.map{position:absolute;left:22px;bottom:22px;width:174px;padding:10px}.map canvas{display:block;width:100%;height:auto}.mapkey{display:flex;justify-content:space-between;color:var(--cyan);font-size:10px}.mapkey span{color:var(--muted)}.bottomhud{position:absolute;bottom:22px;left:50%;transform:translateX(-50%);width:min(330px,42vw);display:grid;gap:6px}.nitro{padding:12px 14px}.nitro b{font-size:12px;letter-spacing:.16em}.nitro .progress{height:8px;margin:8px 0;background:#263148}.nitro .progress i{background:linear-gradient(90deg,#856aff,#42e5ff)}.nitro small,.tip{font-size:10px;color:var(--muted)}.tip{text-align:center;text-shadow:0 1px 4px #000}.countdown,.modal{position:absolute;inset:0;z-index:9;display:grid;place-items:center;background:#030a11a3}.countdown{font-size:100px;font-style:italic;font-weight:950;pointer-events:none;color:var(--cyan);text-shadow:0 0 40px var(--cyan)}.dialog{width:min(420px,calc(100% - 36px));padding:26px;display:grid;gap:13px}.dialog h2{margin:0;font-size:43px;letter-spacing:-.05em;line-height:1}.dialog p{color:var(--muted);margin:0;font-size:13px;line-height:1.5}.result-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}.result-grid div{background:#10232e;border:1px solid var(--line);border-radius:8px;padding:10px}.result-grid small{display:block;color:var(--muted);font-size:10px}.result-grid b{font-size:23px}.touch{position:absolute;bottom:24px;left:22px;right:22px;display:flex;justify-content:space-between;align-items:end;pointer-events:none}.joystick,#touchboost{pointer-events:auto;touch-action:none;user-select:none}.joystick{width:106px;height:106px;border-radius:50%;background:#10232e9e;border:2px solid #73b4c180;display:grid;place-items:center}.joystick>div{width:43px;height:43px;border-radius:50%;background:#42e5ffaa;border:1px solid #aaf3ff;box-shadow:0 0 18px #42e5ff55}#touchboost{width:74px;height:74px;border-radius:50%;background:#1c3348b8;border:2px solid #a78bfa;color:#e5d9ff;font-size:11px;font-weight:900}
 @media(pointer:coarse){.map{bottom:145px;width:120px}.bottomhud{bottom:32px}.controls-hint{font-size:10px}}
 @media(max-width:760px){.topbar{padding:12px 14px}.screen{inset:64px 0 0}.menu{grid-template-columns:1fr;gap:14px;padding:24px 18px;align-content:start}.menu-copy h1{font-size:62px;margin:12px 0;line-height:.88}.menu-copy p{font-size:13px;margin:8px 0}.record{margin-top:12px}.setup{padding:15px;gap:10px}.metric{top:72px;left:8px;width:112px;padding:9px}#territory{font-size:30px}.clock{top:72px;padding:7px 10px}.clock b{font-size:20px}.leader{top:72px;right:8px;width:127px;padding:8px}.leader-row{font-size:10px;gap:3px;padding:5px 0;grid-template-columns:12px 8px 1fr auto}.section-label{font-size:9px;letter-spacing:.08em}#feed{top:248px;right:8px;width:150px;font-size:10px}.map{left:8px;width:105px;bottom:132px;padding:6px}.mapkey{font-size:8px}.bottomhud{width:43vw;bottom:22px}.nitro{padding:8px}.tip{font-size:9px}.touch{left:10px;right:10px;bottom:18px}.joystick{width:92px;height:92px}#touchboost{width:65px;height:65px}.dialog h2{font-size:34px}}
 @media(max-height:540px) and (min-width:761px){.menu{padding:10px 30px}.setup{padding:12px;gap:8px}.menu-copy h1{font-size:76px}.menu-copy p{font-size:13px}.map{width:100px;bottom:10px}.leader{top:73px}.metric,.clock{top:73px}.bottomhud{bottom:10px}}
 .pickup-guide{display:flex;flex-wrap:wrap;gap:6px;max-width:450px;margin-top:20px}.pickup-guide span{border:1px solid var(--line);background:#0c202bb0;border-radius:5px;padding:5px 7px;font-size:9px;font-weight:800;color:#b5ccdb}.pickup-guide span:nth-child(1){color:#42e5ff}.pickup-guide span:nth-child(2){color:#7eaaff}.pickup-guide span:nth-child(3){color:#ed90ff}.pickup-guide span:nth-child(4){color:#57e6a0}.pickup-guide span:nth-child(5){color:#c7a6ff}.pickup-guide span:nth-child(6){color:#ffd35c}@media(max-width:760px){.pickup-guide{margin-top:9px;gap:3px}.pickup-guide span{padding:3px 5px;font-size:8px}}
 
+.respawn-option{display:flex;align-items:center;gap:8px;font-size:12px;color:#b9cbd5;cursor:pointer}.respawn-option input{accent-color:var(--cyan)}
+.reentry{position:absolute;z-index:6;pointer-events:none;left:50%;top:50%;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:3px;background:#07131ce8;border:1px solid #ff804d88;border-radius:14px;padding:16px 28px;box-shadow:0 0 42px #ff804d22;white-space:nowrap}.reentry small{color:#ff9b79;font-size:11px;letter-spacing:.12em;font-weight:900}.reentry strong{font-size:58px;font-weight:950;line-height:1;color:#fff}.reentry span{font-size:11px;color:var(--muted)}
+
 </style></head>
 <body><main id="app">
 <canvas id="arena" aria-label="Hex Karts game arena"></canvas>
 <div class="vignette"></div>
-<header class="topbar"><a class="wordmark" href="#" id="home"><span class="mark">⬡</span> HEX<span>KARTS</span><small> / 02</small></a><div class="topactions"><button id="sound" class="iconbtn" aria-label="Toggle sound" title="Sound">♫</button><button id="pause" class="iconbtn hidden" aria-label="Pause">Ⅱ</button></div></header>
-<section id="menu" class="screen menu"><div class="menu-copy"><div class="eyebrow"><i></i> TERRITORY CIRCUIT</div><h1>Own the<br><em>arena.</em></h1><p>Leave your territory to draw a trail. Return home to claim the enclosed sector. Cut rival trails and stay out of their way.</p><div class="pickup-guide" aria-label="Power-ups"><span title="Energy refill">+ ENERGY</span><span title="One-hit protection">S SHIELD</span><span title="Slow nearby rivals">P PULSE</span><span title="Expand on return to home">T PATCH</span><span title="Protect trail">Φ PHASE</span><span title="Free speed boost">N NITRO</span></div><div class="record" id="record">PERSONAL BEST — 0.0%</div></div>
-<div class="setup panel"><div class="section-label">MATCH MODE</div><div class="modes" id="modes"><button data-mode="classic" class="selected"><span>01</span><b>Conquest</b><small>3 min · respawns</small></button><button data-mode="survival"><span>02</span><b>Last Kart</b><small>One life · survival</small></button><button data-mode="endless"><span>03</span><b>Endless</b><small>Chase your record</small></button></div>
-<div class="section-head"><div class="section-label">SELECT KART</div><small>Cosmetic · equal speed</small></div><div id="kart-list" class="kart-list"></div><div class="section-head"><label class="section-label" for="difficulty">BOT DIFFICULTY</label><select id="difficulty"><option value="easy">Rookie</option><option value="normal" selected>Pro</option><option value="expert">Elite</option></select></div>
+<header class="topbar"><a class="wordmark" href="#" id="home"><span class="mark">⬡</span> HEX<span>KARTS</span><small> / 2.1</small></a><div class="topactions"><button id="sound" class="iconbtn" aria-label="Toggle sound" title="Sound">♫</button><button id="pause" class="iconbtn hidden" aria-label="Pause">Ⅱ</button></div></header>
+<section id="menu" class="screen menu"><div class="menu-copy"><div class="eyebrow"><i></i> TERRITORY CIRCUIT</div><h1>Own the<br><em>arena.</em></h1><p>Leave your territory to draw a trail. Return home to claim the enclosed sector. Cut rival trails to eliminate them. Never cross your own exposed trail.</p><div class="pickup-guide" aria-label="Power-ups"><span title="Energy refill">+ ENERGY</span><span title="One-hit protection">S SHIELD</span><span title="Slow nearby rivals">P PULSE</span><span title="Expand on return to home">T PATCH</span><span title="Protect trail against rivals">Φ PHASE</span><span title="Free speed boost">N NITRO</span></div><div class="record" id="record">PERSONAL BEST — 0.0%</div></div>
+<div class="setup panel"><div class="section-label">MATCH MODE</div><div class="modes" id="modes"><button data-mode="classic" class="selected"><span>01</span><b>Conquest</b><small>3 min · respawns</small></button><button data-mode="survival"><span>02</span><b>Last Kart</b><small>One life · survival</small></button><button data-mode="endless"><span>03</span><b>Endless</b><small>Respawn · chase records</small></button></div>
+<label class="respawn-option hidden" id="respawn-option"><input id="endless-respawn" type="checkbox" checked> Human respawn in Endless</label><div class="section-head"><div class="section-label">SELECT KART</div><small>Cosmetic · equal speed</small></div><div id="kart-list" class="kart-list"></div><div class="section-head"><label class="section-label" for="difficulty">BOT DIFFICULTY</label><select id="difficulty"><option value="easy">Rookie</option><option value="normal" selected>Pro</option><option value="expert">Elite</option></select></div>
 <button id="start" class="primary">ENTER ARENA <span>↗</span></button><div class="controls-hint">Mouse / WASD / Arrows · Space or click to boost</div></div></section>
 <section id="hud" class="hidden">
 <div class="metric panel"><div class="section-label">CONTROLLED</div><div id="territory">0.0<span>%</span></div><div id="rank">#6 / 6</div><div class="progress"><i id="territory-bar"></i></div></div>
@@ -24,7 +27,7 @@
 <div class="bottomhud"><div class="nitro panel"><div class="section-head"><b>NITRO</b><span id="energy">100%</span></div><div class="progress"><i id="nitro-bar"></i></div><small id="status">SPACE / HOLD CLICK</small></div><div class="tip" id="tip">Return to your color to capture.</div></div>
 <div class="touch hidden" id="touch"><div class="joystick" id="joystick" aria-label="Touch steering"><div id="stick"></div></div><button id="touchboost" aria-label="Hold to boost">BOOST</button></div>
 </section>
-<div id="countdown" class="countdown hidden"></div>
+<div id="reentry" class="reentry hidden" role="status"><small id="reentry-label">KNOCKED OUT</small><strong id="reentry-time">3</strong><span id="reentry-detail">Re-entering arena</span></div><div id="countdown" class="countdown hidden"></div>
 <section id="dialog" class="modal hidden"><div class="panel dialog"><div class="eyebrow" id="dialog-label">MATCH PAUSED</div><h2 id="dialog-title">Take a breath.</h2><p id="dialog-text"></p><div id="results" class="result-grid"></div><button id="resume" class="primary">RESUME <span>↗</span></button><button id="again" class="primary hidden">PLAY AGAIN <span>↗</span></button><button id="leave" class="secondary">MAIN MENU</button></div></section>
 </main><script type="module">
 // grid
@@ -50,22 +53,46 @@ function enclosed(blocked){
 
 // ai
 
+// Find a safe route back to any home cell without crossing a lethal own trail.
+function homeRoutes(game,p,home){
+ const heights=new Map(),queue=[];
+ const blocked=k=>{
+  const id=game.trails.get(k);
+  if(id===undefined)return false;
+  if(id===p.id)return game.owners.get(k)!==p.id;
+  return game.trailProtected(game.players[id]);
+ };
+ for(const c of home){if(!blocked(c.k)){heights.set(c.k,0);queue.push(c)}}
+ for(let i=0;i<queue.length;i++)for(const n of near(queue[i])){
+  if(heights.has(n.k)||blocked(n.k))continue;
+  heights.set(n.k,heights.get(queue[i].k)+1);queue.push(n);
+ }
+ return heights;
+}
 function botDirection(game,p){
- const opts=near(p), home=[...game.owners].filter(([,id])=>id===p.id).map(([k])=>CELLS.get(k));
+ const opts=near(p),home=[...game.owners].filter(([,id])=>id===p.id).map(([k])=>CELLS.get(k));
  const rivals=game.players.filter(x=>x.alive&&x.id!==p.id);
  const homeDist=c=>home.length?Math.min(...home.map(h=>distance(c,h))):99;
  const targetLength=({Blaze:6,Ghost:5,Viper:8,Nova:11,Phantom:8}[p.name]||7)+(game.difficulty==='expert'?3:game.difficulty==='easy'?-2:0);
- const returning=p.broken||p.trail.size>=targetLength||p.trail.size>1&&rivals.some(r=>distance(r,p)<3);
- const aggression=p.name==='Blaze'||p.name==='Viper'?1.5:0.7;
+ const exposed=[...p.trail].map(k=>CELLS.get(k));
+ const threatened=exposed.length>0&&rivals.some(r=>exposed.some(t=>distance(r,t)<=2));
+ const returning=p.broken||p.trail.size>=targetLength||p.trail.size>1&&(threatened||rivals.some(r=>distance(r,p)<3));
+ const routes=returning?homeRoutes(game,p,home):null;
+ const aggression=p.name==='Blaze'||p.name==='Viper'?1.5:.7;
+ const attackRadius=game.difficulty==='expert'?7:game.difficulty==='easy'?3:5;
+ const targets=[...game.trails].filter(([k,id])=>id!==p.id&&!game.trailProtected(game.players[id])&&distance(p,CELLS.get(k))<=attackRadius).map(([k])=>CELLS.get(k));
+ const targetDist=c=>Math.min(...targets.map(t=>distance(c,t)),99);
  let best=-Infinity,dir=p.dir;
  for(const n of opts){
-  const own=game.owners.get(n.k)===p.id, trail=game.trails.get(n.k), rivalDist=Math.min(...rivals.map(r=>distance(n,r)),99);
+  const own=game.owners.get(n.k)===p.id,trail=game.trails.get(n.k),rivalDist=Math.min(...rivals.map(r=>distance(n,r)),99);
   let s=game.random()*(game.difficulty==='easy'?18:5)+(n.i===p.dir?3:0)-(n.i===(p.dir+3)%6?8:0);
-  if(returning)s+=own?42:-homeDist(n)*8;
-  else{s+=own?-7:8;s+=Math.min(homeDist(n),4)*2.4;if(p.trail.size>2&&own)s+=10;}
-  if(trail===p.id)s-=35;
-  if(trail!==undefined&&trail!==p.id)s+=22*aggression;
-  if(rivalDist===0)s-=70;else if(rivalDist===1)s-=16;
+  if(returning)s+=own?65:-((routes.get(n.k)??99)*8);
+  else{s+=own?-7:8;s+=Math.min(homeDist(n),4)*2.4;if(p.trail.size>2&&own)s+=10;
+    if(targets.length)s+=(targetDist(p)-targetDist(n))*16*aggression;
+  }
+  if(trail===p.id&&!own)s-=1000;
+  if(trail!==undefined&&trail!==p.id)s+=game.trailProtected(game.players[trail])?-1200:70*aggression;
+  if(rivalDist===0)s-=450;else if(rivalDist===1)s-=30;
   if(distance(n)>14)s-=6;
   if(!returning&&game.items.has(n.k))s+=14;
   if(s>best){best=s;dir=n.i}
@@ -77,39 +104,42 @@ function botDirection(game,p){
 
 
 const TICK=.08;
-const MODES={classic:{name:'Conquest',duration:180,respawn:'all'},survival:{name:'Last Kart',duration:0,respawn:'none'},endless:{name:'Endless',duration:0,respawn:'bots'}};
+const MODES={classic:{name:'Conquest',duration:180,respawn:'all'},survival:{name:'Last Kart',duration:0,respawn:'none'},endless:{name:'Endless',duration:0,respawn:'all'}};
 const KARTS=[{name:'Phantom',color:'#42e5ff'},{name:'Inferno',color:'#ff804d'},{name:'Spectre',color:'#ae8cff'},{name:'Viper',color:'#57e6a0'},{name:'Apex',color:'#ffd35c'},{name:'Ronin',color:'#e9edf9'}];
 const ITEMS=['energy','shield','pulse','patch','phase','nitro'];
 const SPAWNS=[[-7,4,0],[7,-4,3],[0,-9,5],[0,9,2],[-9,-2,0],[9,2,3]];
 const BOT_NAMES=['Blaze','Ghost','Viper','Nova','Phantom'];
 class Game{
- constructor({mode='classic',difficulty='normal',kart=0,random=Math.random,onEvent=()=>{},botPolicy=botDirection}={}){
-  this.mode=mode;this.difficulty=difficulty;this.botPolicy=botPolicy;this.random=random;this.event=onEvent;this.owners=new Map();this.trails=new Map();this.items=new Map();this.time=0;this.ticks=0;this.over=false;this.result=null;
+ constructor({mode='classic',difficulty='normal',kart=0,random=Math.random,onEvent=()=>{},botPolicy=botDirection,endlessRespawn=true}={}){
+  this.mode=mode;this.endlessRespawn=endlessRespawn;this.difficulty=difficulty;this.botPolicy=botPolicy;this.random=random;this.event=onEvent;this.owners=new Map();this.trails=new Map();this.items=new Map();this.time=0;this.ticks=0;this.over=false;this.result=null;
   const colors=KARTS.filter((_,i)=>i!==kart).map(k=>k.color);
-  this.players=SPAWNS.map(([q,r,dir],id)=>({id,name:id?BOT_NAMES[id-1]:'You',color:id?colors[id-1]:KARTS[kart].color,q,r,fromQ:q,fromR:r,dir,alive:true,trail:new Set(),broken:false,energy:100,shield:0,phase:0,slow:0,forcedBoost:0,patchPending:false,boosting:false,next:3,moveTick:0,movePeriod:3,respawnAt:0,ko:0,deaths:0,cuts:0,captured:0,peak:0,lastScore:0}));
+  this.players=SPAWNS.map(([q,r,dir],id)=>({id,name:id?BOT_NAMES[id-1]:'You',color:id?colors[id-1]:KARTS[kart].color,q,r,fromQ:q,fromR:r,dir,alive:true,trail:new Set(),broken:false,energy:100,shield:0,spawnProtection:0,phase:0,slow:0,forcedBoost:0,patchPending:false,boosting:false,next:3,moveTick:0,movePeriod:3,respawnAt:0,ko:0,deaths:0,cuts:0,captured:0,peak:0,lastScore:0}));
   for(const p of this.players)this.seed(p);this.updateStats();for(let i=0;i<12;i++)this.spawnItem();
  }
  seed(p){for(const c of ring(p))this.owners.set(c.k,p.id)}
  counts(){const a=this.players.map(()=>0);for(const id of this.owners.values())a[id]++;return a}
  updateStats(){const a=this.counts();for(const p of this.players)if(p.alive)p.peak=Math.max(p.peak,a[p.id]);return a}
  clearTrail(p){for(const k of p.trail)if(this.trails.get(k)===p.id)this.trails.delete(k);p.trail.clear()}
- cut(p,by){if(!p.alive||p.phase>0)return false;this.clearTrail(p);p.broken=this.owners.get(key(p.q,p.r))!==p.id;if(by){by.cuts++;this.event('cut',by,p)}return true}
- eliminate(p,by){if(!p.alive)return;p.lastScore=this.counts()[p.id];p.peak=Math.max(p.peak,p.lastScore);p.deaths++;p.alive=false;this.clearTrail(p);for(const [k,id] of this.owners)if(id===p.id)this.owners.delete(k);
-  if(by&&by!==p)by.ko++;p.respawnAt=this.time+3;this.event('ko',p,by);
+ canRespawn(p){return this.mode!=='survival'&&(this.mode!=='endless'||p.id!==0||this.endlessRespawn)}
+ trailProtected(p){return p.phase>0||p.spawnProtection>0}
+ // Exposed trails are lethal. A phase or spawn-protected rival trail blocks entry.
+ cut(p,by){if(!p.alive||p===by||this.trailProtected(p))return false;by.cuts++;this.event('cut',by,p);this.eliminate(p,by,'trail');return true}
+ eliminate(p,by,reason='collision'){if(!p.alive)return;p.lastScore=this.counts()[p.id];p.peak=Math.max(p.peak,p.lastScore);p.deaths++;p.deathReason=reason;p.alive=false;this.clearTrail(p);for(const [k,id] of this.owners)if(id===p.id)this.owners.delete(k);
+  if(by&&by!==p)by.ko++;p.respawnAt=this.canRespawn(p)?this.time+3:Infinity;this.event('ko',p,by);
  }
- spawn(p){const available=BOARD.filter(c=>distance(c)<=12&&ring(c).every(n=>!this.owners.has(n.k)&&!this.trails.has(n.k)&&!this.items.has(n.k))&&this.players.every(r=>!r.alive||distance(c,r)>=5));if(!available.length)return false;const c=available[Math.floor(this.random()*available.length)];Object.assign(p,{q:c.q,r:c.r,fromQ:c.q,fromR:c.r,dir:Math.floor(this.random()*6),alive:true,broken:false,energy:100,shield:2,phase:0,slow:0,forcedBoost:0,patchPending:false,boosting:false,next:this.ticks+3,moveTick:this.ticks,movePeriod:3});this.seed(p);this.event('respawn',p);return true}
+ spawn(p){const available=BOARD.filter(c=>distance(c)<=12&&ring(c).every(n=>!this.owners.has(n.k)&&!this.trails.has(n.k)&&!this.items.has(n.k))&&this.players.every(r=>!r.alive||distance(c,r)>=5));if(!available.length)return false;const c=available[Math.floor(this.random()*available.length)];Object.assign(p,{q:c.q,r:c.r,fromQ:c.q,fromR:c.r,dir:Math.floor(this.random()*6),alive:true,broken:false,energy:100,shield:0,spawnProtection:2,phase:0,slow:0,forcedBoost:0,patchPending:false,boosting:false,next:this.ticks+3,moveTick:this.ticks,movePeriod:3});this.seed(p);this.event('respawn',p);return true}
  spawnItem(){const a=BOARD.filter(c=>!this.owners.has(c.k)&&!this.trails.has(c.k)&&!this.items.has(c.k)&&this.players.every(p=>!p.alive||distance(p,c)>1));if(a.length){const c=a[Math.floor(this.random()*a.length)];this.items.set(c.k,ITEMS[Math.floor(this.random()*ITEMS.length)])}}
  pickup(p,k){const item=this.items.get(k);if(!item)return;this.items.delete(k);if(item==='energy')p.energy=100;if(item==='shield')p.shield=6;if(item==='phase')p.phase=5;if(item==='nitro')p.forcedBoost=3;if(item==='pulse')for(const r of this.players)if(r.alive&&r!==p&&distance(p,r)<=4)r.slow=3;
   if(item==='patch')p.patchPending=true;
   this.event('pickup',p,item);
  }
- finish(reason){if(this.over)return;this.over=true;const scores=this.counts();const order=[...this.players].sort((a,b)=>(this.mode==='survival'?Number(b.alive)-Number(a.alive):0)||scores[b.id]-scores[a.id]||b.peak-a.peak||a.id-b.id);const h=this.players[0];const winner=this.mode==='classic'?order[0]:this.mode==='survival'?order.find(p=>p.alive):null;
- this.result={reason,winner:winner?.name??null,rank:order.indexOf(h)+1,territory:h.alive?scores[0]:h.lastScore,peak:h.peak,ko:h.ko,deaths:h.deaths,cuts:h.cuts,captured:h.captured,time:this.time};this.event('finish',h,this.result)}
+ finish(reason){if(this.over)return;this.over=true;const scores=this.counts();const order=[...this.players].sort((a,b)=>(this.mode==='survival'?Number(b.alive)-Number(a.alive):0)||scores[b.id]-scores[a.id]||b.peak-a.peak||a.id-b.id);const h=this.players[0];const winner=this.mode==='classic'?order[0]:this.mode==='survival'&&order.filter(p=>p.alive).length===1?order.find(p=>p.alive):null;
+ this.result={reason,winner:winner?.name??null,rank:order.indexOf(h)+1,territory:this.mode==='classic'?scores[0]:h.alive?scores[0]:h.lastScore,peak:h.peak,ko:h.ko,deaths:h.deaths,cuts:h.cuts,captured:h.captured,time:this.time};this.event('finish',h,this.result)}
  step(input={}){
   if(this.over)return;this.ticks++;this.time=this.ticks*TICK;const mode=MODES[this.mode];
   for(const p of this.players){
-   if(!p.alive){if((mode.respawn==='all'||mode.respawn==='bots'&&p.id)&&this.time>=p.respawnAt)this.spawn(p);continue}
-   for(const status of ['shield','phase','slow','forcedBoost'])p[status]=Math.max(0,p[status]-TICK);
+   if(!p.alive){if(this.canRespawn(p)&&this.time>=p.respawnAt)this.spawn(p);continue}
+   for(const status of ['shield','spawnProtection','phase','slow','forcedBoost'])p[status]=Math.max(0,Math.round((p[status]-TICK)*1000)/1000);
    p.boosting=p.slow<=0&&(p.forcedBoost>0||(p.id?this.difficulty==='expert'&&p.trail.size>8:input.boost)&&p.energy>1);
    p.energy=Math.max(0,Math.min(100,p.energy+(p.boosting&&p.forcedBoost<=0?-30:p.boosting?0:13)*TICK));
   }
@@ -117,7 +147,13 @@ class Game{
   for(const p of active){
    const from={q:p.q,r:p.r};let to={...from},dir=p.dir,moving=this.ticks>=p.next;
    if(moving){dir=p.id?this.botPolicy(this,p):(input.dir??p.dir);let d=DIRS[dir];if(!inside(p.q+d.q,p.r+d.r)){const opts=near(p);dir=opts.sort((a,b)=>Math.min((a.i-dir+6)%6,(dir-a.i+6)%6)-Math.min((b.i-dir+6)%6,(dir-b.i+6)%6))[0].i;d=DIRS[dir]}
-    to={q:p.q+d.q,r:p.r+d.r};}
+    to={q:p.q+d.q,r:p.r+d.r};
+    const trailId=this.trails.get(key(to.q,to.r));
+    if(trailId!==undefined&&trailId!==p.id&&this.trailProtected(this.players[trailId])){
+      // Hold before entering the protected trail; a new steering direction can be chosen.
+      to={...from};moving=false;
+    }
+   }
    moves.set(p.id,{from,to,dir,moving});
   }
   // Resolve all contacts from the same snapshot, including swaps and stationary karts.
@@ -126,17 +162,41 @@ class Game{
    const same=key(x.to.q,x.to.r)===key(y.to.q,y.to.r),swap=key(x.to.q,x.to.r)===key(y.from.q,y.from.r)&&key(y.to.q,y.to.r)===key(x.from.q,x.from.r);
    if(same||swap){hit(a,b);hit(b,a);}
   }
-  // A shielded kart stops at its origin. Propagate contacts to karts entering that origin.
-  let changed=true;while(changed){changed=false;for(const [id] of [...contacts])if(this.players[id].shield>0){const origin=moves.get(id).from;for(const p of active)if(p.id!==id&&key(moves.get(p.id).to.q,moves.get(p.id).to.r)===key(origin.q,origin.r)&&!contacts.get(id).has(p.id)){hit(this.players[id],p);hit(p,this.players[id]);changed=true}}}
-  const protectedIds=new Set([...contacts].filter(([id])=>this.players[id].shield>0).map(([id])=>id));
-  for(const [id,others] of contacts){const p=this.players[id];if(protectedIds.has(id)){p.shield=0;this.event('shield',p);continue}const attacker=[...others].sort((a,b)=>a-b)[0];this.eliminate(p,this.players[attacker]);}
+  // Spawn-protected contacts are harmless. Shields are spent only on ordinary contact.
+  const dangerous=(id,others)=>[...others].filter(other=>this.players[id].spawnProtection<=0&&this.players[other].spawnProtection<=0);
+  const stopsSafely=(id,others)=>this.players[id].shield>0||dangerous(id,others).length===0;
+  // A surviving stopped kart may be in another kart's path. Propagate until stable.
+  let changed=true;
+  while(changed){changed=false;for(const [id,others] of [...contacts])if(stopsSafely(id,others)){
+    const origin=moves.get(id).from;
+    for(const p of active)if(p.id!==id&&key(moves.get(p.id).to.q,moves.get(p.id).to.r)===key(origin.q,origin.r)&&!others.has(p.id)){hit(this.players[id],p);hit(p,this.players[id]);changed=true}
+  }}
+  for(const [id,others] of contacts){const p=this.players[id],lethal=dangerous(id,others);
+    if(!lethal.length)continue;
+    if(p.shield>0){p.shield=0;this.event('shield',p);continue}
+    this.eliminate(p,this.players[lethal.sort((a,b)=>a-b)[0]],'collision');
+  }
   // Protected karts involved in a collision stay put. No overlapping survivors.
   for(const p of active){if(!p.alive)continue;const m=moves.get(p.id);if(!m.moving)continue;p.fromQ=p.q;p.fromR=p.r;p.dir=m.dir;p.moveTick=this.ticks;p.movePeriod=p.slow>0?5:p.boosting?2:3;p.next=this.ticks+p.movePeriod;
    if(!contacts.has(p.id)){p.q=m.to.q;p.r=m.to.r}
   }
-  const cuts=[];
-  for(const p of active)if(p.alive&&moves.get(p.id).moving&&!contacts.has(p.id)){const id=this.trails.get(key(p.q,p.r));if(id!==undefined&&id!==p.id)cuts.push([this.players[id],p]);}
-  const seen=new Set();for(const [p,by] of cuts)if(!seen.has(p.id)&&this.cut(p,by))seen.add(p.id);
+  // Collect all exposed-trail strikes before removing any trail. Mutual cuts are fair.
+  // Head contacts have already resolved; only surviving, successful moves may strike.
+  const strikes=new Map();
+  for(const p of active)if(p.alive&&moves.get(p.id).moving&&!contacts.has(p.id)){
+    const k=key(p.q,p.r),id=this.trails.get(k);
+    if(id===undefined)continue;
+    if(id===p.id){if(this.owners.get(k)!==p.id&&!strikes.has(p.id))strikes.set(p.id,{victim:p,by:null});}
+    else if(!this.trailProtected(this.players[id])){
+      const prev=strikes.get(id);
+      if(!prev||!prev.by||p.id<prev.by.id)strikes.set(id,{victim:this.players[id],by:p});
+    }
+  }
+  // Stable order affects only event display, not the already-collected outcomes.
+  for(const {victim,by} of strikes.values()){
+    if(by)this.cut(victim,by);
+    else this.eliminate(victim,null,'self-trail');
+  }
   const claims=new Map();
   for(const p of active){if(!p.alive||!moves.get(p.id).moving||contacts.has(p.id))continue;const k=key(p.q,p.r);
    if(this.owners.get(k)===p.id){p.broken=false;if(p.patchPending){p.patchPending=false;for(const c of ring(p))if(!this.owners.has(c.k)&&!this.trails.has(c.k)){if(!claims.has(c.k))claims.set(c.k,[]);claims.get(c.k).push(p.id)}}if(p.trail.size){const blocked=new Set([...this.owners].filter(([,id])=>id===p.id).map(([k])=>k));for(const t of p.trail)blocked.add(t);
@@ -152,7 +212,7 @@ class Game{
   this.updateStats();
   if(this.mode==='classic'&&this.time>=mode.duration)this.finish('Time up');
   if(this.mode==='survival'&&(!this.players[0].alive||this.players.filter(p=>p.alive).length===1))this.finish(this.players[0].alive?'Last kart standing':'Knocked out');
-  if(this.mode==='endless'&&!this.players[0].alive)this.finish('Knocked out');
+  if(this.mode==='endless'&&!this.endlessRespawn&&!this.players[0].alive)this.finish('Knocked out');
  }
 }
 
@@ -182,7 +242,7 @@ class Renderer{
  reset(g){const p=g.players[0];this.cam=world(p.q,p.r);this.angles.clear();this.fx=[];this.particles=[]}
  pos(p,sub){const a=world(p.fromQ,p.fromR),b=world(p.q,p.r),t=Math.min(1,Math.max(0,(sub-p.moveTick)/p.movePeriod));return{x:a.x+(b.x-a.x)*t,y:a.y+(b.y-a.y)*t}}
  screen(p,sub){const pt=this.pos(p,sub);return{x:this.w/2+(pt.x-this.cam.x)*this.zoom,y:this.h/2+(pt.y-this.cam.y)*this.zoom}}
- event(type,p,data){if(!p)return;let msg=type==='capture'?'+'+data+' HEX':type==='cut'?'TRAIL CUT':type==='ko'?'K.O.':type==='pickup'?String(data).toUpperCase():type==='shield'?'BLOCKED':type==='respawn'?'RE-ENTRY':'';if(!msg)return;const pt=world(p.q,p.r);this.fx.push({...pt,msg,color:p.color,life:1.3});for(let i=0;i<(type==='ko'?28:10);i++){const a=Math.random()*TAU,s=20+Math.random()*130;this.particles.push({...pt,vx:Math.cos(a)*s,vy:Math.sin(a)*s,color:p.color,life:.4+Math.random()*.4})}}
+ event(type,p,data){if(!p)return;let msg=type==='capture'?'+'+data+' HEX':type==='cut'?'TRAIL CUT':type==='ko'?(p.deathReason==='trail'?'TRAIL K.O.':p.deathReason==='self-trail'?'SELF K.O.':'K.O.'):type==='pickup'?String(data).toUpperCase():type==='shield'?'BLOCKED':type==='respawn'?'RE-ENTRY':'';if(!msg)return;const pt=world(p.q,p.r);this.fx.push({...pt,msg,color:p.color,life:1.3});for(let i=0;i<(type==='ko'?28:10);i++){const a=Math.random()*TAU,s=20+Math.random()*130;this.particles.push({...pt,vx:Math.cos(a)*s,vy:Math.sin(a)*s,color:p.color,life:.4+Math.random()*.4})}}
  draw(g,sub,dt,menu=false){
   const c=this.ctx,w=this.w,h=this.h,z=this.zoom;
   if(!w||!h)return;c.clearRect(0,0,w,h);c.fillStyle='#07131d';c.fillRect(0,0,w,h);
@@ -194,11 +254,11 @@ class Renderer{
   for(const tile of BOARD){const {x,y,k}=tile;if(!visible(x,y))continue;const owner=g.owners.get(k),trail=g.trails.get(k),p=g.players[trail??owner];const fill=p?(trail!==undefined?p.color+'a8':p.color+'34'):'#101f2b';
    if(p){hex(c,x,y+4,SIZE-2);c.fillStyle=p.color+'25';c.fill()}
    hex(c,x,y,SIZE-2);c.fillStyle=fill;c.fill();c.strokeStyle=p?(trail!==undefined?p.color:p.color+'8a'):'#2c4554';c.lineWidth=trail!==undefined?2:1;c.stroke();
-   if(p&&trail!==undefined){hex(c,x,y,SIZE-8);c.strokeStyle='#ffffff65';c.lineWidth=1;c.stroke()}
+   if(p&&trail!==undefined){hex(c,x,y,SIZE-8);c.strokeStyle=g.trailProtected(p)?'#c7a6ff':'#ffffff65';c.lineWidth=g.trailProtected(p)?2:1;c.stroke()}
   }
   for(const [k,item] of g.items){const t=CELLS.get(k);if(!visible(t.x,t.y))continue;const color=ITEM_COLORS[item];c.save();c.translate(t.x,t.y+Math.sin(sub*.12+t.x)*3);c.shadowBlur=14;c.shadowColor=color;hex(c,0,0,13);c.fillStyle='#091923';c.fill();c.strokeStyle=color;c.lineWidth=2;c.stroke();c.shadowBlur=0;c.fillStyle=color;c.font='bold 12px system-ui';c.textAlign='center';c.textBaseline='middle';c.fillText(ITEM_LABELS[item],0,0);c.restore()}
   for(const p of g.players){if(!p.alive)continue;const pt=this.pos(p,sub);if(!visible(pt.x,pt.y))continue;const target=DIRS[p.dir].angle;let a=this.angles.get(p.id)??target;a+=Math.atan2(Math.sin(target-a),Math.cos(target-a))*(1-Math.exp(-dt*17));this.angles.set(p.id,a);
-   if(p.shield>0||p.phase>0){c.beginPath();c.arc(pt.x,pt.y,30,0,TAU);c.strokeStyle=p.shield>0?'#b6dfff':'#c7a6ff';c.lineWidth=2;c.stroke()}
+   if(p.spawnProtection>0||p.shield>0||p.phase>0){c.beginPath();c.arc(pt.x,pt.y,30,0,TAU);c.strokeStyle=p.spawnProtection>0?'#57e6a0':p.shield>0?'#b6dfff':'#c7a6ff';c.lineWidth=2;c.stroke()}
    kart(c,pt.x,pt.y,a,p.color,1,p.boosting);c.font='bold 12px system-ui';c.textAlign='center';c.textBaseline='alphabetic';c.fillStyle='#06131b';c.fillRect(pt.x-28,pt.y-34,56,16);c.fillStyle=p.id?p.color:'#fff';c.fillText(p.name.toUpperCase(),pt.x,pt.y-22);
   }
   for(const p of this.particles){p.life-=dt;p.x+=p.vx*dt;p.y+=p.vy*dt;c.globalAlpha=Math.max(0,p.life);c.fillStyle=p.color;c.fillRect(p.x,p.y,4,4)}this.particles=this.particles.filter(p=>p.life>0);c.globalAlpha=1;
@@ -265,19 +325,30 @@ const time=s=>{s=Math.max(0,Math.ceil(s));return String(Math.floor(s/60)).padSta
 function record(){$('record').textContent='PERSONAL BEST — '+pct(prefs.best||0)}
 function buildGarage(){const el=$('kart-list');el.replaceChildren();for(const [i,k] of KARTS.entries()){const b=document.createElement('button');b.type='button';b.className=i===selected?'selected':'';b.setAttribute('aria-pressed',String(i===selected));const c=document.createElement('canvas');c.width=160;c.height=55;kart(c.getContext('2d'),80,26,0,k.color,.9);b.append(c,document.createTextNode(k.name));b.onclick=()=>{selected=i;buildGarage()};el.append(b)}}
 buildGarage();record();
-for(const b of document.querySelectorAll('[data-mode]'))b.onclick=()=>{mode=b.dataset.mode;for(const x of document.querySelectorAll('[data-mode]')){x.classList.toggle('selected',x===b);x.setAttribute('aria-pressed',String(x===b))}};
-function event(type,p,data){render.event(type,p,data);if(p.id===0||type==='ko'&&data?.id===0)sound.play(type);
+for(const b of document.querySelectorAll('[data-mode]'))b.onclick=()=>{mode=b.dataset.mode;show('respawn-option',mode==='endless');for(const x of document.querySelectorAll('[data-mode]')){x.classList.toggle('selected',x===b);x.setAttribute('aria-pressed',String(x===b))}};
+function event(type,p,data){render.event(type,p,data);if(p.id===0||type==='ko'&&data?.id===0)sound.play(type);if(type==='respawn'&&p.id===0){input.dir=p.dir;input.clear();}
  if(state!=='playing')return;
- let msg=type==='capture'?p.name+' captured '+data+' hexes':type==='cut'?p.name+' cut '+data.name+'’s trail':type==='ko'?p.name+' knocked out':type==='pickup'&&p.id===0?'Picked up '+data:type==='respawn'&&p.id===0?'Back in the arena':null;
+ let msg=type==='capture'?p.name+' captured '+data+' hexes':
+ type==='ko'?(p.deathReason==='self-trail'?p.name+' crossed their own trail':data?data.name+' eliminated '+p.name+(p.deathReason==='trail'?' · trail cut':' · collision'):p.name+' knocked out'):
+ type==='pickup'&&p.id===0?'Picked up '+data:type==='respawn'&&p.id===0?'Back in the arena':null;
  if(msg){const row=document.createElement('div');row.textContent=msg;$('feed').prepend(row);while($('feed').children.length>3)$('feed').lastChild.remove();setTimeout(()=>row.remove(),4200)}
 }
-function menu(){state='menu';input.enabled=false;input.clear();show('menu',true);show('hud',false);show('pause',false);show('dialog',false);show('countdown',false);game=new Game({kart:selected});render.reset(game);acc=0;record()}
-function start(){sound.unlock();sound.play('start');game=new Game({mode,difficulty:$('difficulty').value,kart:selected,onEvent:event});render.reset(game);state='countdown';countdown=3;acc=0;input.clear();input.dir=0;input.mode='keyboard';input.enabled=false;$('feed').replaceChildren();show('menu',false);show('dialog',false);show('hud',true);show('pause',true);show('countdown',true);show('touch',matchMedia('(pointer:coarse)').matches||navigator.maxTouchPoints>0);$('mode-label').textContent=MODES[mode].name.toUpperCase();$('countdown').textContent='3';updateHud()}
+function menu(){state='menu';input.enabled=false;input.clear();show('menu',true);show('hud',false);show('pause',false);show('dialog',false);show('countdown',false);show('reentry',false);game=new Game({kart:selected});render.reset(game);acc=0;record()}
+function start(){sound.unlock();sound.play('start');game=new Game({mode,difficulty:$('difficulty').value,kart:selected,onEvent:event,endlessRespawn:$('endless-respawn').checked});render.reset(game);state='countdown';countdown=3;acc=0;input.clear();input.dir=0;input.mode='keyboard';input.enabled=false;$('feed').replaceChildren();show('menu',false);show('dialog',false);show('reentry',false);show('hud',true);show('pause',true);show('countdown',true);show('touch',matchMedia('(pointer:coarse)').matches||navigator.maxTouchPoints>0);$('mode-label').textContent=MODES[mode].name.toUpperCase();$('countdown').textContent='3';updateHud()}
 function togglePause(){if(state==='playing'){state='paused';input.enabled=false;input.clear();show('dialog',true);$('dialog-label').textContent='MATCH PAUSED';$('dialog-title').textContent='Take a breath.';$('dialog-text').textContent='Your match is frozen.';$('results').replaceChildren();show('resume',true);show('again',false)}else if(state==='paused'){state='playing';input.enabled=true;show('dialog',false)}}
-function finish(){state='result';input.enabled=false;input.clear();show('dialog',true);show('pause',false);show('resume',false);show('again',true);const r=game.result;prefs.best=Math.max(prefs.best||0,r.peak);save();$('dialog-label').textContent=r.reason.toUpperCase();$('dialog-title').textContent=r.winner==='You'?'Arena owned.':r.winner?r.winner+' wins.':'Run complete.';$('dialog-text').textContent='Rank #'+r.rank+' · '+time(r.time)+' played';const fields=[['Territory',pct(r.territory)],['Peak control',pct(r.peak)],['Knockouts',r.ko],['Trail cuts',r.cuts],['Hexes captured',r.captured],['Deaths',r.deaths]];$('results').replaceChildren(...fields.map(([label,value])=>{const d=document.createElement('div'),s=document.createElement('small'),b=document.createElement('b');s.textContent=label;b.textContent=value;d.append(s,b);return d}));}
-function updateHud(){const counts=game.counts(),p=game.players[0],rank=[...game.players].sort((a,b)=>counts[b.id]-counts[a.id]||a.id-b.id);$('territory').textContent=pct(counts[0]);$('territory-bar').style.width=pct(counts[0]);$('rank').textContent='#'+(rank.indexOf(p)+1)+' / 6 · '+p.ko+' KOs';$('timer').textContent=time(mode==='classic'?180-game.time:game.time);$('alive').textContent=game.players.filter(p=>p.alive).length+'/6';
+function finish(){state='result';input.enabled=false;input.clear();show('dialog',true);show('reentry',false);show('pause',false);show('resume',false);show('again',true);const r=game.result;prefs.best=Math.max(prefs.best||0,r.peak);save();$('dialog-label').textContent=r.reason.toUpperCase();$('dialog-title').textContent=r.winner==='You'?'Arena owned.':r.winner?r.winner+' wins.':'Run complete.';$('dialog-text').textContent='Rank #'+r.rank+' · '+time(r.time)+' played';const fields=[['Territory',pct(r.territory)],['Peak control',pct(r.peak)],['Knockouts',r.ko],['Trail cuts',r.cuts],['Hexes captured',r.captured],['Deaths',r.deaths]];$('results').replaceChildren(...fields.map(([label,value])=>{const d=document.createElement('div'),s=document.createElement('small'),b=document.createElement('b');s.textContent=label;b.textContent=value;d.append(s,b);return d}));}
+function updateHud(){const counts=game.counts(),p=game.players[0],rank=[...game.players].sort((a,b)=>counts[b.id]-counts[a.id]||b.peak-a.peak||a.id-b.id);$('territory').textContent=pct(counts[0]);$('territory-bar').style.width=pct(counts[0]);$('rank').textContent='#'+(rank.indexOf(p)+1)+' / 6 · '+p.ko+' KOs';$('timer').textContent=time(mode==='classic'?180-game.time:game.time);$('alive').textContent=game.players.filter(p=>p.alive).length+'/6';
  $('ranking').replaceChildren(...rank.map((p,i)=>{const row=document.createElement('div');row.className='leader-row'+(p.id===0?' you':'');const n=document.createElement('small'),dot=document.createElement('i'),name=document.createElement('span'),score=document.createElement('span');n.textContent=i+1;dot.style.background=p.color;name.textContent=p.name;score.textContent=p.alive?pct(counts[p.id]):'OUT';row.append(n,dot,name,score);return row}));
- $('energy').textContent=Math.floor(p.energy)+'%';$('nitro-bar').style.width=p.energy+'%';$('status').textContent=p.shield>0?'SHIELD ACTIVE':p.phase>0?'PHASE ACTIVE':p.slow>0?'SLOWED':p.patchPending?'PATCH ON RETURN':p.boosting?'BOOSTING':p.forcedBoost>0?'NITRO PICKUP':'SPACE / HOLD CLICK';$('tip').textContent=!p.alive?'Re-entry in '+Math.max(0,Math.ceil(p.respawnAt-game.time))+'s':p.broken?'Trail severed! Return to your color.':p.trail.size?'Return home to secure '+p.trail.size+' trail hexes.':'Leave your territory to begin a trail.';render.radar(game)}
+ // Keep the best even when the player leaves a continuous Endless session.
+ if(p.peak>(prefs.best||0)){prefs.best=p.peak;save()}
+ const waiting=!p.alive&&!game.over&&game.canRespawn(p);
+ show('reentry',waiting);
+ if(waiting){const remaining=Math.max(0,Math.ceil(p.respawnAt-game.time));
+  $('reentry-label').textContent=p.deathReason==='trail'?'TRAIL CUT':p.deathReason==='self-trail'?'SELF TRAIL':'COLLISION';
+  $('reentry-time').textContent=remaining?String(remaining):'…';
+  $('reentry-detail').textContent=remaining?'Re-entering arena':'Waiting for safe spawn';
+ }
+ $('energy').textContent=Math.floor(p.energy)+'%';$('nitro-bar').style.width=p.energy+'%';$('status').textContent=p.spawnProtection>0?'SPAWN PROTECTED':p.shield>0?'SHIELD ACTIVE':p.phase>0?'PHASE ACTIVE':p.slow>0?'SLOWED':p.patchPending?'PATCH ON RETURN':p.boosting?'BOOSTING':p.forcedBoost>0?'NITRO PICKUP':'SPACE / HOLD CLICK';$('tip').textContent=!p.alive?(waiting?'Territory lost · re-entry pending':'Eliminated · territory lost'):p.trail.size?'Trail exposed! Return home to capture '+p.trail.size+' hexes.':'Leave your territory to begin a trail.';render.radar(game)}
 $('start').onclick=start;$('again').onclick=start;$('resume').onclick=togglePause;$('pause').onclick=togglePause;$('leave').onclick=menu;$('home').onclick=e=>{e.preventDefault();if(state==='playing')togglePause();else menu()};$('sound').onclick=()=>{sound.unlock();sound.enabled=!sound.enabled;prefs.sound=sound.enabled;save();$('sound').textContent=sound.enabled?'♫':'×';$('sound').setAttribute('aria-pressed',String(sound.enabled))};
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&state==='playing')togglePause()});
 function loop(now){const dt=Math.min(.1,(now-(prev||now))/1000);prev=now;if(state==='countdown'){countdown-=dt;$('countdown').textContent=Math.max(1,Math.ceil(countdown));if(countdown<=0){state='playing';input.enabled=true;document.activeElement?.blur();show('countdown',false);sound.play('start')}}
